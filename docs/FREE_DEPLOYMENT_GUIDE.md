@@ -162,8 +162,11 @@ https://huggingface.co/spaces/YOUR_USERNAME/coffeeguard-ai
    - Click "Deploy"
 
 3. **Deploy the API separately**:
-   - Deploy the repository's `Dockerfile.api` to a container host such as Render, Railway, or Cloud Run.
-   - Wait for the service to start, then verify its HTTPS `/health` endpoint responds.
+   - In Render, choose **New → Web Service**, connect `Ab-xo/coffee-guard-ai`, and select branch `main`.
+   - Set **Language** to **Docker** and **Dockerfile Path** to `Dockerfile.api` (leave the root directory at the repository root).
+   - Add environment variable `PORT` with value `8000`; this API container listens on port 8000.
+   - Optionally set the health-check path to `/health`, then deploy.
+   - Wait for the service to start and verify its HTTPS `/health` endpoint responds.
 
 4. **Configure the Streamlit app**:
    - In "Advanced settings" → "Secrets", add the API's public HTTPS base URL:

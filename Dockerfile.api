@@ -17,6 +17,7 @@ RUN pip install --no-cache-dir uv
 COPY pyproject.toml .
 COPY uv.lock .
 COPY README.md .
+COPY LICENSE .
 
 # Copy source code and model
 COPY src/ src/
@@ -37,7 +38,6 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
 ENV MODEL_BUNDLE=/app/artifacts/models/coffeeguard-effv2b0-v1
 ENV LOG_LEVEL=INFO
 ENV MAX_UPLOAD_MB=10
-ENV CORS_ORIGINS=*
 
 # Run API
 CMD ["uv", "run", "uvicorn", "app.main:app", "--app-dir", "apps/api", "--host", "0.0.0.0", "--port", "8000"]
