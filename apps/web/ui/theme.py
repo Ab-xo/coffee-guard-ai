@@ -21,7 +21,12 @@ CSS = """
   --cg-ok: #0b6b2b; --cg-ok-bg: #e6f4ea; --cg-warn: #7a5200; --cg-warn-bg: #fff4d6;
   --cg-bad: #a11d1d; --cg-bad-bg: #fde7e7;
 }
-.block-container { max-width: 1180px; padding-top: 2.2rem; padding-bottom: 4rem; }
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: 1180px;
+  padding-top: 3rem !important;
+  padding-bottom: 4rem;
+}
 h1, h2, h3 { letter-spacing: -0.02em; }
 .cg-kicker { text-transform: uppercase; letter-spacing: .14em; font-size: .72rem;
   font-weight: 700; color: var(--cg-green); margin-bottom: .35rem; }
