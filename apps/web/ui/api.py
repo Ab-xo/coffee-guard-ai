@@ -5,8 +5,24 @@ from __future__ import annotations
 import os
 
 import httpx
+import streamlit as st
 
-API_URL = os.environ.get("API_URL", "http://localhost:8000").rstrip("/")
+
+def _configured_api_url() -> str:
+    url = os.environ.get("API_URL")
+    if not url:
+        try:
+            url = st.secrets.get("API_URL")
+        except FileNotFoundError:
+            url = None
+    if url is None:
+        return "http://localhost:8000"
+    if not isinstance(url, str) or not url.strip():
+        raise ValueError("API_URL must be a non-empty URL string")
+    return url.strip().rstrip("/")
+
+
+API_URL = _configured_api_url()
 
 
 class ApiUnavailable(Exception):

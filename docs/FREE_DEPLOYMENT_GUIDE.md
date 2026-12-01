@@ -145,7 +145,7 @@ https://huggingface.co/spaces/YOUR_USERNAME/coffeeguard-ai
 - ✅ **Made for Streamlit apps** (perfect fit!)
 - ✅ **1GB RAM, 1 vCPU** free forever
 - ✅ **Direct GitHub deployment**
-- ✅ **No configuration needed**
+- ✅ **Simple hosting for the web UI**
 - ✅ **Custom domain support**
 
 ### Setup Time: 5 minutes
@@ -161,22 +161,23 @@ https://huggingface.co/spaces/YOUR_USERNAME/coffeeguard-ai
    - Main file path: `apps/web/streamlit_app.py`
    - Click "Deploy"
 
-3. **Environment Setup**:
-   - Add secret in "Advanced settings" → "Secrets":
-   ```toml
-   [general]
-   API_URL = "http://localhost:8000"  # We'll fix this next
-   ```
+3. **Deploy the API separately**:
+   - Deploy the repository's `Dockerfile.api` to a container host such as Render, Railway, or Cloud Run.
+   - Wait for the service to start, then verify its HTTPS `/health` endpoint responds.
 
-4. **Note**: Streamlit Cloud only hosts the web UI. For the API, use one of:
-   - **Render.com** (API free tier)
-   - **Fly.io** (see below)
-   - **Run API locally** (for testing)
+4. **Configure the Streamlit app**:
+   - In "Advanced settings" → "Secrets", add the API's public HTTPS base URL:
+   ```toml
+   API_URL = "https://your-api-service.example.com"
+   ```
+   - Save the settings and reboot the Streamlit app.
 
 Your app will be live at:
 ```
 https://coffeeguard-ai-YOUR_USERNAME.streamlit.app
 ```
+
+The Diagnose page requires the separately deployed API; Streamlit Cloud cannot reach an API running on your own computer at `localhost`.
 
 ---
 

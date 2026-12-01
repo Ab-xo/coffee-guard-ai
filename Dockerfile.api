@@ -15,6 +15,7 @@ RUN pip install --no-cache-dir uv
 
 # Copy dependency files
 COPY pyproject.toml .
+COPY uv.lock .
 COPY README.md .
 
 # Copy source code and model
@@ -23,7 +24,7 @@ COPY apps/api/ apps/api/
 COPY artifacts/ artifacts/
 
 # Install Python dependencies
-RUN uv sync --no-dev
+RUN uv sync --frozen --no-dev --extra api
 
 # Expose port
 EXPOSE 8000
